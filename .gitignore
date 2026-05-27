@@ -1,0 +1,12 @@
+text# Virtual environment
+env/
+venv/
+ENV/
+
+# Databases
+*.sqlite3
+
+# Python caching
+__pycache__/
+*.py[cod]
+*$py.class
