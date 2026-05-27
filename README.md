@@ -1,1 +1,1 @@
-# Basic_Django_project
+# Django_EMS_Demo
