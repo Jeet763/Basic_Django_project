@@ -43,3 +43,41 @@ EMS_Demo/
 
 The project follows the standard **Django MVT (Model-View-Template)** architecture pattern. Here is how a request moves through your application:
 
+[ User Browser ]│ (1) Sends HTTP Request (e.g., /employees/)▼[ mysite/urls.py ] ──► [ employees/urls.py ]│ (2) Matches URL pattern and routes to View▼[ employees/views.py ]│├──(3) Interacts with Database ──► [ employees/models.py ]│└──(4) Injects data into Template ──► [ templates/ ]│▼[ User Browser ] (5) Renders finalized HTML response
+
+### Detailed Execution Lifecycle:
+1. **Routing:** The user requests a webpage. `mysite/urls.py` intercepts it and passes it down to `employees/urls.py` to target the exact endpoint.
+2. **Business Logic:** `views.py` processes the request logic (e.g., fetching a list of employees).
+3. **Data Management:** The view calls functions from `models.py` to retrieve data from your backend database safely.
+4. **Presentation:** The view takes the raw database info, combines it with the HTML blueprints in `templates/`, and renders static files from `static/`.
+5. **Response:** The server returns the compiled webpage straight to the user's browser.
+
+---
+
+## 🚀 Local Setup Instructions
+
+1. **Clone the repository:**
+   ```bash
+   git clone <your-repository-url>
+   cd EMS_Demo
+   ```
+
+2. **Set up and activate your virtual environment:**
+   ```bash
+   source env/bin/activate
+   ```
+
+3. **Install required packages:**
+   ```bash
+   pip install django
+   ```
+
+4. **Run migrations to set up the database structure:**
+   ```bash
+   python manage.py migrate
+   ```
+
+5. **Start the local development server:**
+   ```bash
+   python manage.py runserver
+   ```
